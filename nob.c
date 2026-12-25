@@ -11,10 +11,10 @@ int main(int argc, char **argv)
 
     Nob_Cmd cmd = {0};
 
-    int rebuild = nob_needs_rebuild1("build/generator.exe", "main.c");
+    int rebuild = nob_needs_rebuild1("build/generator.exe", "generator.c");
     if (rebuild < 0) return 1;
     if (rebuild) {
-        nob_cmd_append(&cmd, "gcc", "-Wall", "-Wextra", "-o", "build/generator.exe", "main.c");
+        nob_cmd_append(&cmd, "gcc", "-Wall", "-Wextra", "-o", "build/generator.exe", "generator.c");
         if (!nob_cmd_run(&cmd)) return 1;
     }
 
